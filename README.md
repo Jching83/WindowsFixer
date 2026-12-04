@@ -152,6 +152,30 @@ powershell -ExecutionPolicy Bypass -File tests\Run-Tests.ps1             # run t
 powershell -ExecutionPolicy Bypass -File build\Build-Launcher.ps1        # rebuild the exe and icon
 ```
 
+## Releasing a new version
+
+Commit your changes, then run one command. It needs the GitHub CLI (`gh`), signed in with push access.
+
+```
+powershell -ExecutionPolicy Bypass -File build\New-Release.ps1 -Version 1.1.0
+```
+
+It runs these steps in order:
+
+1. Bumps `VERSION`, then commits.
+2. Runs the tests, and stops if any fail.
+3. Builds the exe.
+4. Packages `dist\WindowsFixer-v1.1.0.zip`.
+5. Writes release notes from the commit messages since the last release, with install steps and the SHA-256.
+6. Pushes and creates the GitHub release.
+7. Downloads the ZIP again to check the checksum.
+
+Options:
+
+- **`-DryRun`:** builds the ZIP and notes locally, but doesn't commit, push or publish anything.
+- **`-Draft`:** publishes a draft that you review on GitHub first.
+- **`-NotesFile notes.md`:** uses your own text for the "What's new" part.
+
 ## Contributing
 
 Bug reports and new tweaks are welcome. Before you open a pull request:

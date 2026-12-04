@@ -8,6 +8,7 @@ metrics.json
 # Build output - rebuild with: powershell -ExecutionPolicy Bypass -File build\Build-Launcher.ps1
 WindowsFixer.exe
 *.pdb
+dist/
 
 # Saved selections people export while testing
 *-selection.json
