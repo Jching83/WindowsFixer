@@ -21,6 +21,7 @@ param(
 $ErrorActionPreference = 'Continue'
 $Script:WFRoot = $PSScriptRoot
 $Script:WFDryRun = [bool]$DryRun -or [bool]$SelfTest
+$Script:WFVersion = try { (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'VERSION') -TotalCount 1 -ErrorAction Stop).Trim() } catch { 'dev' }
 . (Join-Path $PSScriptRoot 'src\Catalog.ps1')
 . (Join-Path $PSScriptRoot 'src\Engine.ps1')
 
@@ -1041,7 +1042,7 @@ foreach ($k in $navMap.Keys) {
 function Initialize-Window {
     $os = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
     $name = if ([int]$os.CurrentBuild -ge 22000) { $os.ProductName -replace 'Windows 10', 'Windows 11' } else { $os.ProductName }
-    $Script:UI.SysInfo.Text = "$name $($os.DisplayVersion)`nBuild $($os.CurrentBuild).$($os.UBR)`n" +
+    $Script:UI.SysInfo.Text = "WindowsFixer v$($Script:WFVersion)`n$name $($os.DisplayVersion)`nBuild $($os.CurrentBuild).$($os.UBR)`n" +
         $(if ($Script:IsAdmin) { 'Running as administrator' } else { 'Preview mode (not admin)' }) +
         $(if ($Script:WFDryRun) { "`nDRY RUN - nothing is changed" } else { '' })
 

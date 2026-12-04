@@ -10,21 +10,26 @@ Start and the taskbar, and makes every change undoable. It uses only what alread
 
 ## Download and run
 
-1. Click **Code > Download ZIP** at the top of this page.
+1. Go to [**Releases**](https://github.com/Jching83/WindowsFixer/releases/latest) and download **`WindowsFixer-vX.Y.Z.zip`** (not "Source code").
 2. Right-click the ZIP, choose **Properties**, tick **Unblock** and click **OK**. Windows otherwise treats every
    file from the internet with suspicion.
 3. Extract the ZIP anywhere, for example to `C:\Tools\WindowsFixer`. Backups and logs are saved in that folder, so
    keep it.
-4. Double-click **`WindowsFixer.cmd`** and choose **Yes** on the administrator prompt.
+4. Double-click **`WindowsFixer.exe`** and choose **Yes** on the administrator prompt.
+5. To add a desktop shortcut, click **Create desktop shortcut** on the Backups & tools page.
 
-**Optional:** for a launcher with an icon and no console window, build `WindowsFixer.exe` once. It uses the C#
-compiler that's built into Windows:
+**"Windows protected your PC"?** `WindowsFixer.exe` is not code-signed, because signing certificates cost money
+every year. If you skipped step 2, SmartScreen may warn you: click **More info > Run anyway**. If you'd rather not
+run the exe at all, these options work just as well:
 
-```
-powershell -ExecutionPolicy Bypass -File build\Build-Launcher.ps1
-```
+- Double-click **`WindowsFixer.cmd`** instead.
+- Build the exe yourself from the source with the C# compiler that's built into Windows:
 
-Then click **Create desktop shortcut** on the Backups & tools page.
+  ```
+  powershell -ExecutionPolicy Bypass -File build\Build-Launcher.ps1
+  ```
+
+Each release lists the SHA-256 checksum of its ZIP, so you can check it with `Get-FileHash`.
 
 ## How to use
 
@@ -104,7 +109,8 @@ Windows Update, take ownership of system files, edit the hosts file, or bypass W
 
 ```
 WindowsFixer.cmd        launcher (asks for admin rights)
-WindowsFixer.exe        optional launcher with icon, built by build\Build-Launcher.ps1 (not in the repo)
+WindowsFixer.exe        launcher with icon (in the release ZIP; built by build\Build-Launcher.ps1, not in the repo)
+VERSION                 version number used by the app, the exe and releases
 WindowsFixer.ps1        the window
 src\Catalog.ps1         apps, tweaks, presets and cleanup targets (plain data, easy to extend)
 src\Engine.ps1          apply / test / undo / cleanup logic

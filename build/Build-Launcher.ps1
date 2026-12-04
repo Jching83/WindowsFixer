@@ -9,6 +9,8 @@
 #>
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
+$version = (Get-Content -LiteralPath (Join-Path $root 'VERSION') -TotalCount 1).Trim()   # e.g. 1.0.0
+$fileVersion = "$version.0"
 $assets = Join-Path $root 'assets'
 New-Item -ItemType Directory -Path $assets -Force | Out-Null
 Add-Type -AssemblyName PresentationCore, WindowsBase
@@ -65,7 +67,7 @@ $tmp = Join-Path $env:TEMP ('wf-build-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $tmp | Out-Null
 try {
     $cs = Join-Path $tmp 'Launcher.cs'
-    Set-Content -LiteralPath $cs -Encoding UTF8 -Value @'
+    Set-Content -LiteralPath $cs -Encoding UTF8 -Value (@'
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -75,8 +77,8 @@ using System.Windows.Forms;
 [assembly: System.Reflection.AssemblyTitle("WindowsFixer")]
 [assembly: System.Reflection.AssemblyProduct("WindowsFixer")]
 [assembly: System.Reflection.AssemblyDescription("Debloat and simplify Windows")]
-[assembly: System.Reflection.AssemblyVersion("2.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("2.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("@VERSION@")]
+[assembly: System.Reflection.AssemblyFileVersion("@VERSION@")]
 
 static class Launcher
 {
@@ -106,12 +108,12 @@ static class Launcher
         return 0;
     }
 }
-'@
+'@).Replace('@VERSION@', $fileVersion)
     $manifest = Join-Path $tmp 'app.manifest'
-    Set-Content -LiteralPath $manifest -Encoding UTF8 -Value @'
+    Set-Content -LiteralPath $manifest -Encoding UTF8 -Value (@'
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-  <assemblyIdentity version="2.0.0.0" name="WindowsFixer.Launcher" type="win32"/>
+  <assemblyIdentity version="@VERSION@" name="WindowsFixer.Launcher" type="win32"/>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
     <security>
       <requestedPrivileges>
@@ -125,14 +127,14 @@ static class Launcher
     </application>
   </compatibility>
 </assembly>
-'@
+'@).Replace('@VERSION@', $fileVersion)
     $csc = Join-Path $env:SystemRoot 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
     if (-not (Test-Path $csc)) { $csc = Join-Path $env:SystemRoot 'Microsoft.NET\Framework\v4.0.30319\csc.exe' }
     $exe = Join-Path $root 'WindowsFixer.exe'
     $out = & $csc /nologo /target:winexe /platform:anycpu /optimize+ "/win32icon:$ico" "/win32manifest:$manifest" `
         /reference:System.Windows.Forms.dll /reference:System.Core.dll "/out:$exe" $cs 2>&1
     if ($LASTEXITCODE -ne 0) { throw "Compile failed:`n$($out -join "`n")" }
-    Write-Host "launcher: $exe ($([math]::Round((Get-Item $exe).Length / 1KB, 1)) KB)"
+    Write-Host "launcher: $exe v$version ($([math]::Round((Get-Item $exe).Length / 1KB, 1)) KB)"
 } finally {
     Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
 }
