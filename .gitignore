@@ -1,0 +1,22 @@
+# Created on each PC while WindowsFixer is used. They hold machine-specific data
+# (computer and user names, settings history) and must never be committed.
+backups/
+logs/
+state.json
+metrics.json
+
+# Build output - rebuild with: powershell -ExecutionPolicy Bypass -File build\Build-Launcher.ps1
+WindowsFixer.exe
+*.pdb
+
+# Saved selections people export while testing
+*-selection.json
+
+# Editors and OS clutter
+.vscode/
+.idea/
+.claude/
+*.swp
+*.tmp
+Thumbs.db
+desktop.ini

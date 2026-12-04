@@ -1,0 +1,9 @@
+# Store text normalized in the repo, but check out (and ZIP-download) Windows scripts with CRLF:
+# cmd.exe can misbehave with LF-only .cmd files.
+* text=auto
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.md  text eol=crlf
+*.json text eol=crlf
+*.png binary
+*.ico binary
