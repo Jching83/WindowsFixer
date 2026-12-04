@@ -6,6 +6,13 @@ A lightweight Windows 10/11 debloater with a simple GUI. It removes bloatware, c
 Start and the taskbar, and makes every change undoable. It uses only what already ships with Windows (PowerShell
 5.1, WPF and the .NET Framework), so there is nothing to install and nothing extra to download.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
+    <img src="docs/screenshot-light.png" width="900" alt="WindowsFixer's Privacy and ads page: each tweak shows Recommended and Applied labels and an Undo button, with Presets, a restore-point option and Apply at the bottom.">
+  </picture>
+</p>
+
 **Requirements:** Windows 10 (1809 or newer) or Windows 11, and an administrator account.
 
 ## Download and run
@@ -150,6 +157,7 @@ powershell -ExecutionPolicy Bypass -File WindowsFixer.ps1 -NoElevate     # open 
 powershell -ExecutionPolicy Bypass -File WindowsFixer.ps1 -Theme Light   # or Dark; default follows Windows
 powershell -ExecutionPolicy Bypass -File tests\Run-Tests.ps1             # run the test suite
 powershell -ExecutionPolicy Bypass -File build\Build-Launcher.ps1        # rebuild the exe and icon
+powershell -ExecutionPolicy Bypass -File WindowsFixer.ps1 -Screenshot docs\screenshot-dark.png -Showcase -Scale 2 -Page Privacy -Theme Dark   # README image
 ```
 
 ## Releasing a new version

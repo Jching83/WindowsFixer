@@ -104,7 +104,7 @@ $srcZip = Join-Path $work 'source.zip'
 Invoke-Git archive --format=zip -o $srcZip HEAD | Out-Null          # applies .gitattributes (CRLF for scripts)
 $stage = Join-Path $work 'WindowsFixer'
 [IO.Compression.ZipFile]::ExtractToDirectory($srcZip, $stage)
-foreach ($x in 'tests', '.gitignore', '.gitattributes') { Remove-Item (Join-Path $stage $x) -Recurse -Force -ErrorAction SilentlyContinue }
+foreach ($x in 'tests', 'docs', '.gitignore', '.gitattributes') { Remove-Item (Join-Path $stage $x) -Recurse -Force -ErrorAction SilentlyContinue }
 if ($DryRun) { Set-Content -LiteralPath (Join-Path $stage 'VERSION') -Value $Version -Encoding ASCII }
 Copy-Item (Join-Path $root 'WindowsFixer.exe') $stage
 

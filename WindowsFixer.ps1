@@ -8,11 +8,15 @@
       -Theme X        Auto (follow Windows), Light or Dark.
       -Screenshot X   Render the window to PNG file X and exit (for testing). Use -Page to pick the page.
       -SelfTest       With -Screenshot: pick the Recommended preset and run a full dry-run apply first.
+      -Showcase       With -Screenshot: render as a normal admin session (for README images; nothing is applied).
+      -Scale N        With -Screenshot: render at N times the size, e.g. 2 for sharp images.
 #>
 param(
     [switch]$DryRun,
     [switch]$NoElevate,
     [switch]$SelfTest,
+    [switch]$Showcase,
+    [ValidateRange(1, 4)][double]$Scale = 1,
     [string]$Screenshot,
     [ValidateSet('Apps', 'Privacy', 'Simplify', 'Performance', 'Startup', 'Cleanup', 'Backups')][string]$Page = 'Apps',
     [ValidateSet('Auto', 'Light', 'Dark')][string]$Theme = 'Auto'
@@ -40,6 +44,7 @@ if (-not $Script:IsAdmin -and -not $NoElevate -and -not $Screenshot) {
     exit
 }
 $Script:CanApply = $Script:IsAdmin -or $Script:WFDryRun   # a dry run only reads, so it is allowed without admin
+if ($Screenshot -and $Showcase) { $Script:IsAdmin = $true; $Script:CanApply = $true }   # render-only: the window closes before anything can run
 
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 
@@ -1074,7 +1079,7 @@ function Initialize-Window {
 function Save-Screenshot {
     $Script:Window.UpdateLayout()
     $root = $Script:Window.Content
-    $bmp = New-Object Windows.Media.Imaging.RenderTargetBitmap ([int]$root.ActualWidth), ([int]$root.ActualHeight), 96, 96, ([Windows.Media.PixelFormats]::Pbgra32)
+    $bmp = New-Object Windows.Media.Imaging.RenderTargetBitmap ([int]($root.ActualWidth * $Scale)), ([int]($root.ActualHeight * $Scale)), (96 * $Scale), (96 * $Scale), ([Windows.Media.PixelFormats]::Pbgra32)
     $bmp.Render($root)
     $enc = New-Object Windows.Media.Imaging.PngBitmapEncoder
     $enc.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($bmp))
@@ -1097,7 +1102,7 @@ if ($Screenshot) {
         } elseif ($Page -eq 'Cleanup') {
             Start-CleanupScan { Save-Screenshot; $Script:Window.Close() }
         } else {
-            if ($Page -eq 'Apps') { Select-Preset 'Recommended' }
+            if ($Page -eq 'Apps' -or $Showcase) { Select-Preset 'Recommended' }
             Save-Screenshot; $Script:Window.Close()
         }
     })
