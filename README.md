@@ -2,6 +2,15 @@
 
 # WindowsFixer
 
+<p align="center">
+  <a href="https://github.com/Jching83/WindowsFixer/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Jching83/WindowsFixer?label=release&color=2563eb"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/Jching83/WindowsFixer?color=2563eb"></a>
+  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6">
+  <img alt="PowerShell 5.1" src="https://img.shields.io/badge/PowerShell-5.1-5391FE">
+  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-16a34a">
+  <a href="https://github.com/Jching83/WindowsFixer/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/Jching83/WindowsFixer?color=2563eb"></a>
+</p>
+
 A lightweight Windows 10/11 debloater with a simple GUI. It removes bloatware, cuts telemetry and ads, simplifies
 Start and the taskbar, and makes every change undoable. It uses only what already ships with Windows (PowerShell
 5.1, WPF and the .NET Framework), so there is nothing to install and nothing extra to download.
